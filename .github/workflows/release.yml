@@ -77,7 +77,11 @@ jobs:
             gh release upload "$TAG" dist/auth-lab-learning-bundle.zip \
               --repo "$GITHUB_REPOSITORY" --clobber
           else
+            # A suffixed tag is a pre-release and must not become "latest".
+            flags=()
+            case "$TAG" in *-*) flags=(--prerelease --latest=false) ;; esac
             gh release create "$TAG" dist/auth-lab-learning-bundle.zip \
+              "${flags[@]}" \
               --repo "$GITHUB_REPOSITORY" \
               --title "auth-lab $TAG" \
               --generate-notes
